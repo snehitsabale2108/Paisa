@@ -1,0 +1,78 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ML service",
+      "type": "shell",
+      "command": ".\\run.cmd",
+      "osx": {
+        "command": "sh run.sh"
+      },
+      "linux": {
+        "command": "sh run.sh"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/ml-service"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "group": "paisa"
+      }
+    },
+    {
+      "label": "Backend",
+      "type": "shell",
+      "command": ".\\run.cmd",
+      "osx": {
+        "command": "sh run.sh"
+      },
+      "linux": {
+        "command": "sh run.sh"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "group": "paisa"
+      }
+    },
+    {
+      "label": "Frontend",
+      "type": "shell",
+      "command": ".\\run.cmd",
+      "osx": {
+        "command": "npm install && npm run dev"
+      },
+      "linux": {
+        "command": "npm install && npm run dev"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "group": "paisa"
+      }
+    },
+    {
+      "label": "Start Paisa",
+      "dependsOn": [
+        "ML service",
+        "Backend",
+        "Frontend"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

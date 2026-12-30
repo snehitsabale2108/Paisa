@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "@fontsource-variable/baloo-2";
+@import "@fontsource/mukta/400.css";
+@import "@fontsource/mukta/500.css";
+@import "@fontsource/mukta/600.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --ground: #eef3f3;
+  --surface: #ffffff;
+  --sunken: #e4ecec;
+  --ink: #10292f;
+  --muted: #55696f;
+  --line: #d5e0e1;
+  --brand: #0b5d6b;
+  --brand-ink: #ffffff;
+  --brand-soft: #d9ecee;
+  --panel: #0b4a57;
+  --marigold: #f5a81c;
+  --marigold-ink: #2b1c00;
+  --good: #1f7a45;
+  --good-soft: #dff1e5;
+  --warn: #9a5b00;
+  --warn-soft: #fdeed0;
+  --bad: #b3352b;
+  --bad-soft: #fbe3e0;
+  --chart-a: #0088a0;
+  --chart-b: #e08e00;
+
+  --c-marigold: #a86400; --c-marigold-bg: #ffe9bf;
+  --c-leaf: #22713f;     --c-leaf-bg: #d8f0de;
+  --c-sky: #1f669f;      --c-sky-bg: #d8eafa;
+  --c-brick: #ab3f28;    --c-brick-bg: #fbe0d9;
+  --c-rani: #b02363;     --c-rani-bg: #fbdce8;
+  --c-teal: #0b6b78;     --c-teal-bg: #d2edef;
+  --c-indigo: #45509f;   --c-indigo-bg: #e1e4f8;
+  --c-plum: #7c3f8d;     --c-plum-bg: #f1e0f5;
+  --c-slate: #4a5d64;    --c-slate-bg: #e1e9eb;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0a171b;
+  --surface: #13262c;
+  --sunken: #0e1d22;
+  --ink: #e9f2f2;
+  --muted: #9bb0b5;
+  --line: #24393f;
+  --brand: #63c3ce;
+  --brand-ink: #06252b;
+  --brand-soft: #17383f;
+  --panel: #0c3f4a;
+  --marigold: #f7b53c;
+  --marigold-ink: #2b1c00;
+  --good: #6fce93;
+  --good-soft: #143524;
+  --warn: #f3bd5c;
+  --warn-soft: #3a2c10;
+  --bad: #f39184;
+  --bad-soft: #44201b;
+  --chart-a: #2fa3b3;
+  --chart-b: #d28e05;
+
+  --c-marigold: #f8c566; --c-marigold-bg: #3d2f10;
+  --c-leaf: #84d4a0;     --c-leaf-bg: #17382a;
+  --c-sky: #8cc3f0;      --c-sky-bg: #173347;
+  --c-brick: #f3a18d;    --c-brick-bg: #44241c;
+  --c-rani: #f396bb;     --c-rani-bg: #451d30;
+  --c-teal: #7accd6;     --c-teal-bg: #113a41;
+  --c-indigo: #aab4f2;   --c-indigo-bg: #262d52;
+  --c-plum: #d8a5e6;     --c-plum-bg: #3a2342;
+  --c-slate: #b1c2c7;    --c-slate-bg: #26383e;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-panel: var(--panel);
+  --color-marigold: var(--marigold);
+  --color-marigold-ink: var(--marigold-ink);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --font-sans: "Mukta", "Nirmala UI", system-ui, sans-serif;
+  --font-display: "Baloo 2 Variable", "Mukta", "Nirmala UI", system-ui, sans-serif;
+}
+
+@layer base {
+  * { border-color: var(--line); }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--ground); color: var(--ink); font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 3px solid var(--marigold); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: var(--marigold); color: var(--marigold-ink); }
+  input[type="date"]::-webkit-calendar-picker-indicator { opacity: .6; }
+}
+
+@utility num { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
+@utility tnum { font-variant-numeric: tabular-nums; }
+
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

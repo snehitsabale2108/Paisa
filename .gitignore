@@ -1,0 +1,15 @@
+.env
+.tools/
+target/
+uploads/
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+ml-service/models/*
+!ml-service/models/.gitkeep
+.idea/
+.vscode/*
+!.vscode/tasks.json
+*.log
