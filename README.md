@@ -1,101 +1,211 @@
+<div align="center">
+
+<img src="frontend/public/icon-192.png" width="96" alt="Paisa logo">
+
 # Paisa
 
-A personal finance app for India. It records your money, sorts payments by itself, watches budgets and bills, forecasts next month, tracks investments and net worth, and gives you one number: what is safe to spend today.
+**Know what you can safely spend today.**
 
-![Home](docs/screenshots/home.png)
+An AI personal finance manager for India. It records your money, sorts payments by itself, watches bills and budgets, tracks investments and forecasts next month.
 
-## What you need
+![Java 21](https://img.shields.io/badge/Java-21-0b5d6b)
+![Spring Boot 3.5](https://img.shields.io/badge/Spring_Boot-3.5-0b5d6b)
+![React 19](https://img.shields.io/badge/React-19-0b5d6b)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-0b5d6b)
+![FastAPI](https://img.shields.io/badge/FastAPI-Python-0b5d6b)
+![MySQL 8](https://img.shields.io/badge/MySQL-8-0b5d6b)
 
-| Program | Version | Check it with |
-|---|---|---|
-| Java JDK | 21 or newer | `java -version` |
-| MySQL | 8 or newer | `mysql --version` |
-| Node.js | 22 LTS or newer | `node -v` |
-| Python | 3.11 or newer | `python --version` |
+[Features](#features) · [Screenshots](#screenshots) · [Run it](#run-it-on-your-computer) · [Models](#machine-learning-results) · [Architecture](docs/ARCHITECTURE.md) · [API](docs/API.md)
 
-Maven is downloaded for you if you do not have it. Docker and Redis are not needed.
+</div>
 
-## First run on Windows
+![Paisa home screen](docs/screenshots/home.png)
 
-**Set your MySQL password**
+## Why Paisa
 
-Open the `paisa` folder in VS Code. Open `backend/.env`, change `your_mysql_password` to your real MySQL password, and save. If the file is missing, copy `backend/.env.example` and name the copy `.env`. The `paisa` database is created for you.
+Most expense apps show what you already spent. Paisa answers the question people really have: **how much can I spend today?** It adds up your income, takes away bills, SIPs, goals and past spending, and shares the rest over the days left. The whole sum is shown under the number, so nothing is hidden.
 
-**Start everything**
+## Features
 
-Press `Ctrl + Shift + B`. Three terminals open inside VS Code. The first run downloads packages, so give it a few minutes. They are ready when you see:
+**Every day**
+- Add a payment by typing `250 swiggy yesterday`, or by scanning a receipt photo
+- Bank, UPI, cash and credit card accounts, with search, filters and tags
+- Monthly budgets with alerts at 80% and 100%
+- Savings goals, with a "what if I spent less?" simulator
+- Bills and subscriptions that Paisa finds for you, with reminders
 
-| Terminal | Text to look for |
+**Smart features**
+- Payments are sorted automatically, and Paisa learns from your corrections
+- Spending forecast for next month, per category
+- Alerts for unusual and duplicate payments, always with the reason
+- Financial health score with every part explained
+- A chat assistant for questions like "How much did I spend on food in November?"
+
+**Planning**
+- Investments: mutual funds, stocks, FD, PPF, NPS and gold, with SIP reminders and net worth
+- Loan planner that compares highest-interest-first with smallest-loan-first
+- Splitting expenses with friends
+- Statement import from CSV, Excel and PDF
+- Monthly reports as PDF and Excel
+
+**For everyone**
+- English, Hindi and Marathi
+- Light and dark mode, on phone and desktop, installable like an app
+- Download all your data or delete your account at any time
+
+## Screenshots
+
+| Investments | Insights |
 |---|---|
-| ML service | `Uvicorn running on http://127.0.0.1:8001` |
-| Backend | `Started PaisaApplication` |
-| Frontend | `Local: http://localhost:5173/` |
+| ![Investments](docs/screenshots/investments.png) | ![Insights](docs/screenshots/insights.png) |
 
-Without the shortcut, open three terminals and run `.\run.cmd` inside `ml-service`, `backend` and `frontend`.
+| Dark mode | Marathi |
+|---|---|
+| ![Dark mode](docs/screenshots/dark.png) | ![Marathi](docs/screenshots/marathi.png) |
 
-**Open the app**
+<div align="center"><img src="docs/screenshots/phone.png" width="280" alt="Paisa on a phone"></div>
 
-Go to <http://localhost:5173>. Choose **Look around with a sample account**, or create your own. The first account you create is also the admin.
+## How it works
 
-On macOS or Linux, run `run.sh` in `ml-service` and `backend`, and `npm install && npm run dev` in `frontend`.
+```mermaid
+flowchart LR
+    B[React app] -->|/api| S[Spring Boot]
+    S --> D[(MySQL)]
+    S -->|private key| M[FastAPI ML service]
+    S -.optional.-> L[Language model<br>such as Ollama]
+```
 
-## If something goes wrong
+- The browser talks only to Spring Boot, which owns login, rules and totals.
+- The Python service sorts payments, forecasts, finds unusual payments, and reads statements and receipts. If it is off, the main app still works.
+- **MySQL does the sums for chat answers, never an AI model.** An optional language model can only pick one of 13 fixed queries. Its monthly summaries are thrown away if they contain a number that was not in the facts.
+
+More detail and the database diagram are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Tech stack
+
+| Part | Built with |
+|---|---|
+| Frontend | React, TypeScript, Vite, Tailwind CSS, Radix UI, TanStack Query, React Hook Form, Zod, Recharts |
+| Backend | Java 21, Spring Boot, Spring Security, Spring Data JPA, Flyway, JWT |
+| ML service | Python, FastAPI, scikit-learn, XGBoost, pandas, RapidOCR, pdfplumber |
+| Database | MySQL 8 |
+| Tests | JUnit, pytest, Vitest, GitHub Actions |
+
+## Run it on your computer
+
+You need **JDK 21+**, **MySQL 8+**, **Node.js 22+** and **Python 3.11+**. Maven is downloaded for you on Windows. Docker is not needed.
+
+**1. Get the code**
+
+```powershell
+git clone https://github.com/YOUR_USERNAME/paisa.git
+cd paisa
+```
+
+**2. Add your MySQL password**
+
+```powershell
+copy backend\.env.example backend\.env
+notepad backend\.env
+```
+
+Replace `your_mysql_password` with your own and save. The database is created automatically.
+
+**3. Start the three parts**
+
+In VS Code, press `Ctrl + Shift + B`. Or open three terminals in the project folder:
+
+| Terminal | Command | Ready when you see |
+|---|---|---|
+| 1 | `cd ml-service; .\run.cmd` | `Uvicorn running on http://127.0.0.1:8001` |
+| 2 | `cd backend; .\run.cmd` | `Started PaisaApplication` |
+| 3 | `cd frontend; .\run.cmd` | `Local: http://localhost:5173/` |
+
+The first run downloads packages and takes a few minutes. On macOS or Linux, install Maven, use `sh run.sh` in the first two folders, and `npm install && npm run dev` in `frontend`.
+
+**4. Open the app**
+
+Go to <http://localhost:5173> and choose **Look around with a sample account**, or create your own. The first account you create is the admin.
+
+<details>
+<summary><b>Something went wrong?</b></summary>
 
 | You see | Do this |
 |---|---|
-| `Access denied for user 'root'` | The password in `backend\.env` is wrong. |
+| `Access denied for user 'root'` | The password in `backend/.env` is wrong. |
 | `Communications link failure` | MySQL is not running. Start it in Windows Services. |
 | `release version 21 not supported` | An older Java is being used. Install JDK 21 and open a new terminal. |
-| `Port 8080 was already in use` | Close the other program, or stop the old backend terminal with Ctrl+C. |
-| "The smart service is not running" in the app | Start `ml-service\run.cmd`. |
-| Forgot password, but no email arrives | Email is not set up, so the link is printed in the backend terminal. |
+| `Port 8080 was already in use` | Stop the old backend terminal with `Ctrl + C`. |
+| "The smart service is not running" | Start the ML service. |
+| No password reset email | Email is not set up, so the link is printed in the backend terminal. |
 
-## Optional extras
+</details>
 
-All of them are settings in `backend\.env`. Restart the backend after a change.
+<details>
+<summary><b>Optional settings</b></summary>
 
-- **Smarter chat with Ollama.** Remove the `#` in front of the three `PAISA_AI_` lines.
-- **Google login.** Create an OAuth client ID in Google Cloud Console with `http://localhost:5173` as an allowed origin, and set `PAISA_GOOGLE_CLIENT_ID`.
-- **Email.** Fill in the `MAIL_` lines. Gmail needs an app password.
+All of these are in `backend/.env`. Restart the backend after a change.
+
+| Setting | What it turns on |
+|---|---|
+| `PAISA_AI_URL`, `PAISA_AI_MODEL`, `PAISA_AI_KEY` | A language model such as Ollama, for unclear chat questions and monthly summaries |
+| `PAISA_GOOGLE_CLIENT_ID` | The "Continue with Google" button |
+| `MAIL_HOST`, `MAIL_USER`, `MAIL_PASSWORD` | Password reset and reminder emails |
+
+</details>
+
+## Machine learning results
+
+Every model is compared with a simple baseline.
+
+| Task | Measure | Baseline | Paisa |
+|---|---|---|---|
+| Sorting payments, known shops | Macro F1, higher is better | 0.784 | **0.984** |
+| Sorting payments, new shops | Macro F1, higher is better | 0.730 | 0.730 |
+| Next month's spending | Average error, lower is better | ₹1,363 | **₹1,246** |
+| Unusual payments found | Recall, higher is better | 0.606 | **0.728** |
+| Alerts that were right | Precision, higher is better | 0.768 | 0.771 |
+
+> These numbers come from **synthetic data**, because real bank data is private. Expect lower results on real statements. For shops it has never seen, the model does no better than keyword rules. The full report is in [ml-service/reports/evaluation.md](ml-service/reports/evaluation.md).
 
 ## Tests
 
-| Folder | Command |
-|---|---|
-| `backend` | `mvn test` |
-| `ml-service` | `.venv\Scripts\python -m pytest` |
-| `frontend` | `npm test` |
-
-To measure the models again, run `.venv\Scripts\python -m app.evaluate` in `ml-service`. Results are in [ml-service/reports/evaluation.md](ml-service/reports/evaluation.md). They come from synthetic data, so say so in your report.
-
-To make a sample bank statement for trying the import, run `.venv\Scripts\python -m scripts.generate_data` in `ml-service`.
-
-## Folders
-
-```
-backend/      Java 21, Spring Boot: login, rules, database, API
-ml-service/   Python, FastAPI: models, receipt reading, statements, reports
-frontend/     React, TypeScript, Tailwind: the screens
-docs/         Architecture, database diagram, API list
-```
-
-More: [Architecture](docs/ARCHITECTURE.md) and [API](docs/API.md).
-
-## What differs from the first plan
-
-| Plan | Here | Why |
+| Folder | Command | What is covered |
 |---|---|---|
-| Docker, Testcontainers | Removed | You asked for no Docker, and Testcontainers needs it |
-| Redis | Limits kept in memory | Redis has no normal Windows version, and one server does not need it |
-| MinIO or S3 | `uploads` folder | Nothing extra to install. Only `FileStorage.java` changes later |
-| Spring AI | A small client of our own | Works with Ollama and any OpenAI-style service |
-| Tesseract or PaddleOCR | RapidOCR, which runs PaddleOCR models | Installs with pip |
-| Google login with Spring OAuth2 | Google's sign-in button, checked by the backend | The app starts without Google keys |
-| Playwright tests | Not included | Can be added later |
+| `backend` | `mvn test` | Money sums, bill detection, loans, investments, chat questions |
+| `ml-service` | `.venv\Scripts\python -m pytest` | Models, statement formats, receipt reading, reports |
+| `frontend` | `npm test` | Quick add and number formats |
 
-## Before you put it online
+## Security
 
-- Set a long `PAISA_JWT_SECRET` and `PAISA_ML_KEY`, `PAISA_SECURE_COOKIES=true` and `PAISA_DEMO=false`, and set `PAISA_APP_URL` to your web address.
-- Use HTTPS and a MySQL user that can only reach the `paisa` database.
-- Create your own account first, because the first account becomes the admin.
-- Never open port 8001 to the internet.
+- Passwords are hashed with BCrypt, and login tokens are stored only as hashes.
+- Users can reach only their own records. The admin sees counts, never anyone's transactions.
+- Login, chat, import, receipt and report requests are rate limited.
+- Uploads are limited to 10 MB, and long account numbers in statements are hidden before saving.
+- Secrets stay in `backend/.env`, which Git ignores.
+
+## Project structure
+
+```
+paisa/
+├── frontend/     React screens, translations and styles
+├── backend/      Spring Boot API, login, rules and database tables
+├── ml-service/   Python models, receipt and statement reading, reports
+└── docs/         Architecture, API list and screenshots
+```
+
+## Known limits
+
+- There is no direct bank connection. In India that needs a licensed Account Aggregator partner, so Paisa uses statement import.
+- Investment values are typed in by hand. There are no live prices.
+- Chat answers and insights are in English, even when the screens are in Hindi or Marathi.
+
+## What could come next
+
+- Live mutual fund and stock prices
+- Chat and insights in Hindi and Marathi
+- Browser tests that run on every push
+
+---
+
+<div align="center">Paisa shows information about your own records. It is not financial advice.</div>
